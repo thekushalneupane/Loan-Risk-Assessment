@@ -69,9 +69,7 @@ form.addEventListener('submit', async e => {
     person_home_ownership: f.get('person_home_ownership'),
     person_emp_length: n('person_emp_length'),
     loan_intent: f.get('loan_intent'),
-    loan_grade: f.get('loan_grade'),
     loan_amnt: n('loan_amnt'),
-    loan_int_rate: n('loan_int_rate'),
     loan_percent_income: n('loan_amnt') / n('person_income'),
     cb_person_default_on_file: f.get('cb_person_default_on_file'),
     cb_person_cred_hist_length: n('cb_person_cred_hist_length'),
@@ -106,10 +104,9 @@ form.addEventListener('input', updateLti);
 
 $('#example').addEventListener('click', () => {
   const v = { person_age: 30, person_income: 85000, person_emp_length: 5, loan_intent: 'EDUCATION',
-              loan_amnt: 20000, loan_int_rate: 11.11, cb_person_cred_hist_length: 6 };
+              loan_amnt: 20000, cb_person_cred_hist_length: 6 };
   for (const [k, x] of Object.entries(v)) form.elements[k].value = x;
   form.elements.person_home_ownership.value = 'MORTGAGE';
-  form.elements.loan_grade.value = 'B';
   form.elements.cb_person_default_on_file.value = 'N';
   updateLti();
 });
