@@ -29,9 +29,7 @@ class LoanApplication(BaseModel):
     person_emp_length: Optional[float] = Field(default=None, ge=0, le=60)
     loan_intent: Literal["PERSONAL", "EDUCATION", "MEDICAL", "VENTURE",
                          "HOMEIMPROVEMENT", "DEBTCONSOLIDATION"]
-    loan_grade: Literal["A", "B", "C", "D", "E", "F", "G"]
     loan_amnt: float = Field(gt=0)
-    loan_int_rate: Optional[float] = Field(default=None, ge=0, le=100)
     cb_person_default_on_file: Literal["Y", "N"]
     cb_person_cred_hist_length: int = Field(ge=0)
 
@@ -40,9 +38,8 @@ class LoanApplication(BaseModel):
 def predict(data: LoanApplication):
     row = data.model_dump()
     row["loan_percent_income"] = row["loan_amnt"] / row["person_income"]
-    for col in ("person_emp_length", "loan_int_rate"):
-        if row[col] is None:
-            row[col] = np.nan
+    if row["person_emp_length"] is None:
+        row["person_emp_length"] = np.nan
 
     probability = float(ml_model["model"].predict_proba(pd.DataFrame([row]))[:, 1][0])
     prediction = 1 if probability >= ml_model["threshold"] else 0
